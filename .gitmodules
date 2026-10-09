@@ -78,14 +78,6 @@
 	path = src/org-pmodels-mpich
 	url = https://github.com/pmodels/mpich.git
     shallow = true
-[submodule "src/lbl-xiaoyeli-superlu_dist"]
-	path = src/lbl-xiaoyeli-superlu_dist
-	url = https://github.com/xiaoyeli/superlu_dist.git
- 	shallow = true
-[submodule "src/lbl-xiaoyeli-superlu"]
-	path = src/lbl-xiaoyeli-superlu
-	url = https://github.com/xiaoyeli/superlu.git
- 	shallow = true
 # parmetis disabled: unused by trilinos/xyce, see build_scripts/057
 #[submodule "src/umn-karypislab-parmetis"]
 #	path = src/umn-karypislab-parmetis

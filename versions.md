@@ -11,7 +11,7 @@ release tag and may be updated freely.
 
 | Dependency | Pinned | Stopper |
 |---|---|---|
-| trilinos (060) | 16.2.1 | Xyce 7.10 does not build against Trilinos newer than 16.x. Bump only together with Xyce. |
+| trilinos (060) | 16.2.2 | Xyce 7.10 does not build against Trilinos newer than 16.x. Bump only together with Xyce. |
 | llvm-project (038) | 14.0.6 | Newest LLVM that builds fluid unmodified. Coupled to fluid, not a general toolchain bump. |
 
 # repos without tagged releases
