@@ -369,7 +369,7 @@ test:applem1:
   parallel:
     matrix:
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-monterey-vanilla:latest    # 12, the deployment target floor
-      - DISTRO_IMAGE: ${TART_IMAGES}/macos-ventura-vanilla:latest     # 13
+      #- DISTRO_IMAGE: ${TART_IMAGES}/macos-ventura-vanilla:latest     # 13 - cert problems
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-sonoma-vanilla:latest      # 14
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-sequoia-vanilla:latest     # 15, the build image's release
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-tahoe-vanilla:latest       # 26
