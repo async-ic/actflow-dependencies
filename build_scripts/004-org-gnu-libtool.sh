@@ -31,6 +31,10 @@ awk -F. '{print $1*10000 + $2*100 + $3}' .tarball-version > .serial
 ./bootstrap --skip-git --skip-po --gnulib-srcdir="$EDA_SRC/org-gnu-libtool/gnulib" || exit 1
 # COPYING is installed by bootstrap (gnulib doc/COPYINGv2)
 cp COPYING $ACT_HOME/license/LICENSE_org-gnu-libtool
-./configure --prefix=$ACT_HOME --disable-ltdl-install || exit 1
+# macOS: g-prefixed (glibtool/glibtoolize, as brew), else it shadows Apple's /usr/bin/libtool
+# archiver (libtool -static). consumers find it via LIBTOOLIZE=glibtoolize (macos env).
+LT_PREFIX=""
+[ "$(uname -s)" = "Darwin" ] && LT_PREFIX="--program-prefix=g"
+./configure --prefix=$ACT_HOME --disable-ltdl-install $LT_PREFIX || exit 1
 make -j$MAKE_JOBS || exit 1
 make install || exit 1

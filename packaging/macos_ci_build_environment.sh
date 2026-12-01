@@ -36,15 +36,18 @@ echo "PKG_ARCH $PKG_ARCH"
 # shared library suffix the dependency build systems emit natively
 export SOEXT=.dylib
 
-# brew installs GNU libtool g-prefixed; autoreconf picks it up from here. Putting its
-# gnubin on PATH instead would shadow /usr/bin/libtool, which is Apple's archive tool.
+# GNU libtool is g-prefixed (brew, and 004-libtool into ACT_HOME/bin, which wins on PATH);
+# autoreconf picks it up from here. Unprefixed it would shadow /usr/bin/libtool, which is
+# Apple's archive tool.
 export LIBTOOLIZE=glibtoolize
 
 # the automake built into ACT_HOME searches its own share/aclocal plus the dirlist that
 # automake ships, which names /usr/share/aclocal - a path macOS does not have. libtool's
 # LT_INIT and friends live under brew's prefix instead, so autoreconf fails with
 # "Libtool library used but 'LIBTOOL' is undefined" unless aclocal is pointed at them.
-export ACLOCAL_PATH="$(brew --prefix)/share/aclocal${ACLOCAL_PATH:+:${ACLOCAL_PATH}}"
+# ACT_HOME's first: ACLOCAL_PATH is searched before automake's own dirs, and brew's older
+# libtool.m4 would not match the 004-libtool ltmain.sh ("Version mismatch").
+export ACLOCAL_PATH="$ACT_HOME/share/aclocal:$(brew --prefix)/share/aclocal${ACLOCAL_PATH:+:${ACLOCAL_PATH}}"
 
 # Dali's cmake/FindOpenMPPackage.cmake reads this to locate libomp, defaulting to
 # "brew --prefix libomp" when unset. Point it at our own libomp (008) instead - the
