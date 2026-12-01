@@ -6,7 +6,7 @@ extension names -> build failure. Drop the flag, CFLAGS sets the baseline.
 
 --- conf/gkbuild.cmake
 +++ conf/gkbuild.cmake
-@@ -32,12 +32,10 @@
+@@ -33,12 +33,10 @@
  if(VALGRIND)
    set(GK_COPTIONS "${GK_COPTIONS} -march=x86-64 -mtune=generic")
  else()
@@ -22,4 +22,4 @@ extension names -> build failure. Drop the flag, CFLAGS sets the baseline.
 +# the -march baseline comes from CFLAGS.
  endif(VALGRIND)
  # GCC warnings.
-   set(GK_COPTIONS "${GK_COPTIONS} -Werror -Wall -pedantic -Wno-unused-function -Wno-unused-but-set-variable -Wno-unused-variable -Wno-unknown-pragmas -Wno-unused-label")
+   set(GK_COPTIONS "${GK_COPTIONS} -Wall -pedantic -Wno-unused-function -Wno-unused-but-set-variable -Wno-unused-variable -Wno-unknown-pragmas -Wno-unused-label")

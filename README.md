@@ -65,7 +65,7 @@ the build brings its own gcc, cmake, bison and flex into `$ACT_HOME`, the host t
 bootstrap those: gcc 11+, make, m4, autoconf, automake, bison, flex, gperf, libtool, python3, csh, patch,
 texinfo, help2man, gettext, po4a, the gcc arithmetic libraries (gmp, mpfr, mpc), zlib and patchelf.
 
-- rhel/centos/fedora: `dnf install gcc gcc-c++ gcc-gfortran m4 autoconf automake bison flex gperf libtool python3 tcsh patch texinfo help2man gettext-devel po4a which gmp-devel mpfr-devel libmpc-devel zlib-devel patchelf gzip`
+- rhel/centos/fedora: `dnf install gcc gcc-c++ gcc-gfortran m4 autoconf automake bison flex gperf libtool python3 tcsh patch texinfo help2man gettext-devel po4a which gmp-devel mpfr-devel libmpc-devel zlib-devel patchelf gzip glibc-gconv-extra`
   (the CI does this in `packaging/el9_install_build_system.sh`, centos7 needs the SCL toolchain, see `packaging/el7_install_build_system.sh`)
 - debian/ubuntu: `apt install build-essential gfortran m4 autoconf automake bison flex gperf libtool python3 tcsh patch texinfo help2man gettext po4a libgmp-dev libmpfr-dev libmpc-dev zlib1g-dev patchelf gzip`
 - macOS: Xcode plus the brew formulae in `packaging/macos_install_build_system.sh`; there clang is the

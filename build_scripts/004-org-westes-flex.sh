@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-# deps: 002 license dir; host gcc (pre-007) | used by: 006-bison, 072-xyce (find_package FLEX>=2.6)
+# deps: 002 license dir, 004-gettext (autopoint >= 0.23), 004-libtool (>= 2.4.7); host gcc (pre-007) | used by: 006-bison, 072-xyce (find_package FLEX>=2.6)
 
 # builds flex into $ACT_HOME (first on PATH) so cmake's find_package(FLEX) uses it. git checkout ships no configure: ./autogen.sh generates it.
 
