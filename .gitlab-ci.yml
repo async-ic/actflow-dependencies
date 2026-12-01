@@ -4,7 +4,7 @@
 #   x86-64-v3 : AlmaLinux 9 -> ABI 5.14
 #   x86-64-v4 : AlmaLinux 9 -> ABI 5.14
 #   armv8.5-a : Rocky 9 -> ABI 5.14    (aarch64, tart VM runners)
-#   applem1   : macOS sequoia -> deployment target 13.0 (arm64, tart VM runners)
+#   applem1   : macOS sequoia -> deployment target 14.4 (arm64, tart VM runners)
 # PKG_ARCH is the package/release name token: it equals ARCH_LEVEL on linux, and is
 # "applem1" on macOS, whose ARCH_LEVEL (armv8.5-a) would otherwise collide with aarch64.
 
@@ -378,9 +378,9 @@ test:applem1:
     - bash packaging/006-test.sh
   parallel:
     matrix:
-      #- DISTRO_IMAGE: ${TART_IMAGES}/macos-monterey-vanilla:latest    # 12, below the deployment target (Qt 6.10+)
-      #- DISTRO_IMAGE: ${TART_IMAGES}/macos-ventura-vanilla:latest     # 13, the deployment target floor - cert problems
-      - DISTRO_IMAGE: ${TART_IMAGES}/macos-sonoma-vanilla:latest      # 14
+      #- DISTRO_IMAGE: ${TART_IMAGES}/macos-monterey-vanilla:latest    # 12, below the deployment target (Qt 6.12)
+      #- DISTRO_IMAGE: ${TART_IMAGES}/macos-ventura-vanilla:latest     # 13, below the deployment target (Qt 6.12)
+      - DISTRO_IMAGE: ${TART_IMAGES}/macos-sonoma-vanilla:latest      # 14.4+, the deployment target floor
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-sequoia-vanilla:latest     # 15, the build image's release
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-tahoe-vanilla:latest       # 26
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-golden-gate-vanilla:latest # 27

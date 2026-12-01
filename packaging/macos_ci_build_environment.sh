@@ -20,9 +20,9 @@ fi
 echo "ARCH_LEVEL $ARCH_LEVEL"
 
 # macOS floor, the counterpart to the kernel/glibc ABI_LEVEL of the linux variants.
-# 13.0: Qt 6.10+ (qtbase) supports no older macOS.
+# 14.4: Qt 6.12 (qtbase) supports no older macOS.
 if [ -z $ABI_LEVEL ]; then
-    export ABI_LEVEL=13.0
+    export ABI_LEVEL=14.4
 fi
 export MACOSX_DEPLOYMENT_TARGET=$ABI_LEVEL
 echo "ABI_LEVEL $ABI_LEVEL (MACOSX_DEPLOYMENT_TARGET)"

@@ -4,7 +4,7 @@
 #
 # deps: 005-cmake, 010-zlib | used by: 090-qtbase (QtGui font rendering)
 #
-# Builds libfreetype (linux only, macos renders with CoreText). Bundled: Qt 6.11 needs
+# Builds libfreetype (linux only, macos renders with CoreText). Bundled: Qt 6.11+ needs
 # freetype >= 2.9 (FT_Done_MM_Var), el7 ships 2.8. Same soname as the host's, so the host
 # fontconfig loads this one too: one freetype per process.
 

@@ -12,7 +12,7 @@ version newer than:
 
 the macOS one only depends on the base system (`/usr/lib`, `/System`):
 
-- **applem1** (arm64, Apple silicon) macOS 13.0 Ventura or higher
+- **applem1** (arm64, Apple silicon) macOS 14.4 Sonoma or higher
 
 [![pipeline status](https://lab.compute.dtu.dk/async-ic/eda/act-actflow-dependencies/badges/main/pipeline.svg)](https://lab.compute.dtu.dk/async-ic/eda/act-actflow-dependencies/-/pipelines)
 
@@ -45,7 +45,7 @@ it is only covered by the v2 list above
 - fedora latest # rolling
 
 **applem1:**
-built with deployment target MacOS 13.0. Tested on:
+built with deployment target MacOS 14.4. Tested on:
 - macOS 14 Sonoma
 - macOS 15 Sequoia / 26 Tahoe / 27 Golden Gate
 

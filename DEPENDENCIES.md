@@ -34,7 +34,7 @@ Libraries (built with gcc16):
 
 GUI: qtbase links the host fontconfig (any desktop install carries it); its xcb/wayland
 platform plugins load the host X11/Wayland libs. None of these are shipped. freetype and
-xkbcommon are bundled: el7's are too old for Qt 6.11.
+xkbcommon are bundled: el7's are too old for Qt 6.12.
 
 Notes: 048 superlu + 058 superlu_dist disabled (unused; Xyce comments them out). 057
 metis+gklib feed trilinos ShyLU-Basker (METIS_LIBRARY_NAMES="metis;GKlib"); its parmetis
