@@ -46,7 +46,7 @@ echo "# BLAS"
 
 cd $EDA_SRC/cas-openmathlib-openblas
 # license
-cp LICENSE $ACT_HOME/license/LICENSE_cas-openmathlib-openblas
+cat LICENSE lapack-netlib/LICENSE > $ACT_HOME/license/LICENSE_cas-openmathlib-openblas
 #if [ ! -d build ]; then
 #	mkdir build
 #fi

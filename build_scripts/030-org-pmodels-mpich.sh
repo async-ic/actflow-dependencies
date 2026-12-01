@@ -27,7 +27,9 @@ echo "#### MPICH ####"
 echo
 
 cd $EDA_SRC/org-pmodels-mpich
-cp COPYRIGHT $ACT_HOME/license/LICENSE_org-pmodels-mpich
+# + embedded hwloc, json-c, libfabric, yaksa linked into libmpi
+cat COPYRIGHT modules/hwloc/COPYING modules/json-c/COPYING modules/libfabric/COPYING \
+	src/mpi/datatype/typerep/yaksa/COPYRIGHT > $ACT_HOME/license/LICENSE_org-pmodels-mpich
 
 # accept host libtool 2.4.2 (mpich ships its own 2.4.4 files, not overwritten).
 # automake >=1.15 comes from 008.

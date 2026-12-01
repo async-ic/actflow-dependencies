@@ -40,6 +40,8 @@ echo
 cd $EDA_SRC/org-gnu-gcc/
 cp COPYING.LIB $ACT_HOME/license/LICENSE_org-gnu-gcc-lib
 cat COPYING3.LIB >> $ACT_HOME/license/LICENSE_org-gnu-gcc-lib
+# compiler: GPLv3, runtime libs (libstdc++, libgcc_s, libgfortran, libgomp): GPLv3 + runtime exception
+cat COPYING3 COPYING.RUNTIME > $ACT_HOME/license/LICENSE_org-gnu-gcc
 
 # stage 1: throwaway gcc 16 (c,c++) built by the host compiler, single-pass -
 # only exists to host stage 2, GCC's own sources only need a C++11 host.

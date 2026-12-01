@@ -22,7 +22,7 @@ echo
 echo "#### autoconf ####"
 echo
 cd $EDA_SRC/org-gnu-autoconf
-cp COPYING* $ACT_HOME/license/LICENSE_org-gnu-autoconf 2>/dev/null
+cat COPYING* > $ACT_HOME/license/LICENSE_org-gnu-autoconf
 # packed --exclude-vcs: no .git, so git-version-gen would yield UNKNOWN; freeze the version
 # from NEWS into .tarball-version. bootstrap then regenerates the missing configure.
 sed -n 's/^\* Noteworthy changes in release \([0-9][0-9.]*\).*/\1/p' NEWS | head -1 > .tarball-version

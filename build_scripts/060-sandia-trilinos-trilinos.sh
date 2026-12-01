@@ -42,6 +42,8 @@ fi
 # license
 cp LICENSE $ACT_HOME/license/LICENSE_sandia-trilinos-trilinos
 cat Copyright.txt >> $ACT_HOME/license/LICENSE_sandia-trilinos-trilinos
+# kokkos: Apache-2.0 with LLVM exception, not the Trilinos BSD-3 default
+cat packages/kokkos/LICENSE >> $ACT_HOME/license/LICENSE_sandia-trilinos-trilinos
 cd $EDA_SRC/sandia-trilinos-trilinos/build
 
 # set the MPI wrappers explicitly; Trilinos builds

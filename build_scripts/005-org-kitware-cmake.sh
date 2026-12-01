@@ -19,6 +19,8 @@
 echo "#############################"
 echo "#build cmake"
 cd $EDA_SRC/org-kitware-cmake
+# bundled libs (cmcurl, ...) install their own notices into doc/cmake-*/
+cp LICENSE.rst $ACT_HOME/license/LICENSE_org-kitware-cmake
 ./bootstrap --prefix=/$ACT_HOME -- -DCMAKE_USE_OPENSSL=OFF  || exit 1
 make || exit 1
 make install || exit 1

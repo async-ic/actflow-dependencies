@@ -34,7 +34,7 @@ LLVM_SRC=$EDA_SRC/org-llvm-llvm-project
 echo "#############################"
 echo "# libomp (LLVM OpenMP runtime, llvm $(sed -n 's/.*set(LLVM_VERSION_MAJOR \([0-9]*\)).*/\1/p' $LLVM_SRC/cmake/Modules/LLVMVersion.cmake 2>/dev/null | head -1))"
 
-cp $LLVM_SRC/llvm/LICENSE.TXT $ACT_HOME/license/LICENSE_org-llvm-openmp || exit 1
+cp $LLVM_SRC/openmp/LICENSE.TXT $ACT_HOME/license/LICENSE_org-llvm-openmp || exit 1
 
 mkdir -p $LLVM_SRC/build-openmp
 cd $LLVM_SRC/build-openmp || exit 1

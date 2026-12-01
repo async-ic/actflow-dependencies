@@ -48,7 +48,8 @@ echo "#############################"
 echo "#build llvm"
 
 cd $EDA_SRC/org-llvm-llvm-project-14 || exit 1
-cp llvm/LICENSE.TXT $ACT_HOME/license/LICENSE_org-llvm-llvm-project
+# shipped subprojects; compiler-rt and the runtimes add the legacy UIUC/MIT notices
+cat {llvm,clang,compiler-rt,libcxx,libcxxabi,libunwind}/LICENSE.TXT > $ACT_HOME/license/LICENSE_org-llvm-llvm-project
 
   #echo "no CI => building, this will take a long time"
   if [ ! -d build ]; then
