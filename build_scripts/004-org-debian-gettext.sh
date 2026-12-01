@@ -17,17 +17,14 @@
 # deps: 002 license dir; host gcc (pre-007) | used by: 004-flex (autopoint in autogen.sh)
 
 # builds gettext into $ACT_HOME (first on PATH): flex 2.7 autogen runs autopoint, which
-# needs gettext >= 0.23 (el7 ships 0.19, el9 0.21). Source is the release tarball import,
-# configure is shipped. build-only: --disable-shared, so 021 trims all of it.
+# needs gettext >= 0.23.
 
 echo
 echo "#### gettext ####"
 echo
 cd $EDA_SRC/org-debian-gettext
 cp COPYING $ACT_HOME/license/LICENSE_org-debian-gettext
-# use the shipped generated files (configure, Makefile.in, man pages): git checkout mtimes
-# would trigger their regeneration (automake-1.18, help2man). One identical mtime for the
-# whole tree: make rebuilds only on a strictly newer prerequisite. -t: GNU + BSD touch.
+# touch all files for clean build
 STAMP=$(date +%Y%m%d%H%M.%S)
 find . -type f -exec touch -t "$STAMP" {} +
 ./configure --prefix=$ACT_HOME --disable-shared --disable-nls --disable-java --disable-csharp \

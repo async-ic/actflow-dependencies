@@ -7,12 +7,12 @@
 # Builds a minimal qtbase: Core, Gui, Widgets; no OpenGL/Vulkan, dbus, network, sql, ...
 # - linux: xcb (X11) + wayland platform plugins. Their libxcb*/libwayland* stay the host's
 #   (not shipped), loaded only when a window opens; headless use needs neither.
-#   fontconfig is a host lib too: every desktop install carries it.
+#   fontconfig is a host lib.
 #   harfbuzz/png/pcre2/libb2/... are Qt's bundled copies, so QtCore/Gui pull no other host lib.
 # - macos: cocoa plugin, plain dylibs (no frameworks) for relocate_tree.
 # - Qt-only files go below lib/qt6 (tools, plugins, mkspecs) and include/qt6; libs and
 #   lib/cmake stay in $ACT_HOME/lib, where the relative rpath points. Qt finds its plugins
-#   relative to libQt6Core, so the install stays relocatable.
+#   relative to libQt6Core.
 
 echo "#############################"
 echo "# qtbase"

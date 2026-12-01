@@ -5,7 +5,7 @@
 # deps: 006-bison, meson+ninja (build system) | used by: 090-qtbase (QtGui, xcb + wayland plugins)
 #
 # Builds libxkbcommon + libxkbcommon-x11 (linux only). Bundled: Qt 6 needs xkbcommon >= 0.9,
-# el7 ships 0.7.1, ubuntu 16.04 0.5.0. Keymap/locale data stays the host's (X11 paths below).
+# Keymap/locale data stays the host's (X11 paths below).
 # Pinned 1.7.0: newest that builds with el7's EPEL meson 0.55 (1.8+ needs meson >= 1.4).
 
 if [ "$(uname -s)" = "Darwin" ]; then

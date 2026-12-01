@@ -16,9 +16,8 @@
 
 # deps: 002-autoconf, 003-automake; host gcc (pre-007), help2man, makeinfo, xz | used by: 004-flex (LT_PREREQ 2.4.7), 030-mpich, 044-numactl (autoreconf)
 
-# builds libtool into $ACT_HOME (first on PATH): flex 2.7 needs libtool >= 2.4.7 (el7
-# ships 2.4.2, el9 2.4.6). git checkout ships no configure: bootstrap generates it from
-# the gnulib submodule, offline. build-only: libltdl not installed, nothing links it.
+# builds libtool into $ACT_HOME (first on PATH): flex 2.7 needs libtool >= 2.4.7. git checkout ships no configure: bootstrap generates it from
+# the gnulib submodule. build-only: libltdl not installed.
 
 echo
 echo "#### libtool ####"
