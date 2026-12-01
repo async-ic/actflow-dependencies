@@ -208,6 +208,16 @@ build:applem1:
     # per-image TEST_DEPS_INSTALL_CMD (set in the matrix) provides the download and
     # unpack tools the image lacks: a modern-TLS curl/wget, tar and gzip
     - eval "$TEST_DEPS_INSTALL_CMD"
+    # stand-in for a desktop install: host fontconfig, linked by the bundled QtGui
+    - |
+      set -e
+      SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO=sudo
+      if command -v apt-get >/dev/null; then $SUDO apt-get -qq update && $SUDO apt-get install -y libfontconfig1
+      elif command -v dnf >/dev/null; then $SUDO dnf install -y fontconfig
+      elif command -v yum >/dev/null; then $SUDO yum install -y fontconfig
+      elif command -v zypper >/dev/null; then $SUDO zypper --non-interactive install fontconfig
+      elif command -v pacman >/dev/null; then $SUDO pacman -Sy --noconfirm fontconfig
+      fi
     - bash packaging/gitlab-registry-transfer.sh down "actflow_dependencies_package_${PKG_ARCH}.tar.gz" "actflow_dependencies_package_${PKG_ARCH}.tar.gz"
   script:
     - bash packaging/000-check_arch_level.sh

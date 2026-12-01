@@ -29,7 +29,12 @@ Libraries (built with gcc16):
 - 057 metis → 060 (ShyLU-Basker)
 - 060 trilinos → 072 · 072 xyce → actsim
 - 044 numactl → actflow Galois/BiPart/PWRoute/SPRoute (libnuma)
+- 076 freetype + 077 xkbcommon (linux) → 090 · 090 qtbase (Core/Gui/Widgets) → actflow Dali GUI
 - runtime/downstream only: 012 libedit, 042 boost
+
+GUI: qtbase links the host fontconfig (any desktop install carries it); its xcb/wayland
+platform plugins load the host X11/Wayland libs. None of these are shipped. freetype and
+xkbcommon are bundled: el7's are too old for Qt 6.11.
 
 Notes: 048 superlu + 058 superlu_dist disabled (unused; Xyce comments them out). 057
 metis+gklib feed trilinos ShyLU-Basker (METIS_LIBRARY_NAMES="metis;GKlib"); its parmetis
@@ -52,4 +57,5 @@ fpga_proto/xcell/dflow2dot/sky130l/utils → actsim(xyce)
 
 gcc16 + cmake → all · xyce → actsim · libedit → actsim/interact/prsim ·
 boost → interact (filesystem, iostreams, log, log_setup, serialization, thread) ·
+qtbase → Dali (optional GUI, auto-detected) ·
 mpich/metis/amd/fftw/openblas → trilinos + xyce (static, via `include/xyce.in`)

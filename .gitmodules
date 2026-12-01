@@ -115,3 +115,15 @@
 	url = https://github.com/llvm/llvm-project.git
 	branch = release/23.x
 	shallow = true
+[submodule "src/org-freetype-freetype"]
+	path = src/org-freetype-freetype
+	url = https://gitlab.freedesktop.org/freetype/freetype.git
+	shallow = true
+[submodule "src/org-xkbcommon-libxkbcommon"]
+	path = src/org-xkbcommon-libxkbcommon
+	url = https://github.com/xkbcommon/libxkbcommon.git
+	shallow = true
+[submodule "src/io-qt-qtbase"]
+	path = src/io-qt-qtbase
+	url = https://github.com/qt/qtbase.git
+	shallow = true
