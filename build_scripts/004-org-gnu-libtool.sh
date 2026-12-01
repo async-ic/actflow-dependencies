@@ -25,6 +25,9 @@ echo
 cd $EDA_SRC/org-gnu-libtool
 # packed --exclude-vcs: no .git; freeze the version from NEWS for git-version-gen.
 sed -n 's/^\* Noteworthy changes in release \([0-9][0-9.]*\).*/\1/p' NEWS | head -1 > .tarball-version
+# ltversion.m4 serial: upstream's git commit count (< 5000), unavailable without .git; 
+# placeholder from the version instead (2.6.2 -> 20602).
+awk -F. '{print $1*10000 + $2*100 + $3}' .tarball-version > .serial
 ./bootstrap --skip-git --skip-po --gnulib-srcdir="$EDA_SRC/org-gnu-libtool/gnulib" || exit 1
 # COPYING is installed by bootstrap (gnulib doc/COPYINGv2)
 cp COPYING $ACT_HOME/license/LICENSE_org-gnu-libtool

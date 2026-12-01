@@ -71,6 +71,12 @@ texinfo, help2man, gettext, po4a, the gcc arithmetic libraries (gmp, mpfr, mpc),
 - macOS: Xcode plus the brew formulae in `packaging/macos_install_build_system.sh`; there clang is the
   host compiler (gcc has no aarch64-darwin target) and no fortran is built
 
+on linux the Qt stages (077 xkbcommon, 090 qtbase) also need meson, ninja and the headers of the
+host GUI libs qtbase links but does not ship (X11/xcb, wayland, fontconfig):
+
+- rhel/centos/fedora (xcb-util-cursor from EPEL on el7/el9): `dnf install meson ninja-build libxcb-devel xcb-util-devel xcb-util-image-devel xcb-util-keysyms-devel xcb-util-renderutil-devel xcb-util-wm-devel xcb-util-cursor-devel wayland-devel fontconfig-devel`
+- debian/ubuntu: `apt install meson ninja-build libxcb1-dev libxcb-util-dev libxcb-image0-dev libxcb-keysyms1-dev libxcb-render-util0-dev libxcb-icccm4-dev libxcb-cursor-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-xfixes0-dev libxcb-xkb-dev libxcb-render0-dev libwayland-dev libfontconfig-dev`
+
 ## run the steps for building local
 
 get the sources first - the source tarball of a release carries them in `src/`, a checkout needs
