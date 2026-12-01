@@ -30,6 +30,7 @@ Libraries (built with gcc16):
 - 060 trilinos → 072 · 072 xyce → actsim
 - 044 numactl → actflow Galois/BiPart/PWRoute/SPRoute (libnuma)
 - 076 freetype + 077 xkbcommon (linux) → 090 · 090 qtbase (Core/Gui/Widgets) → actflow Dali GUI
+- testing (1xx): 110 qtsvg, 111 qt5compat → act_viewer
 - runtime/downstream only: 012 libedit, 042 boost
 
 GUI: qtbase links the host fontconfig (any desktop install carries it); its xcb/wayland
@@ -57,5 +58,5 @@ fpga_proto/xcell/dflow2dot/sky130l/utils → actsim(xyce)
 
 gcc16 + cmake → all · xyce → actsim · libedit → actsim/interact/prsim ·
 boost → interact (filesystem, iostreams, log, log_setup, serialization, thread) ·
-qtbase → Dali (optional GUI, auto-detected) ·
+qtbase → Dali (optional GUI, auto-detected) · qtbase+qtsvg+qt5compat → act_viewer ·
 mpich/metis/amd/fftw/openblas → trilinos + xyce (static, via `include/xyce.in`)

@@ -127,3 +127,11 @@
 	path = src/io-qt-qtbase
 	url = https://github.com/qt/qtbase.git
 	shallow = true
+[submodule "src/io-qt-qtsvg"]
+	path = src/io-qt-qtsvg
+	url = https://github.com/qt/qtsvg.git
+	shallow = true
+[submodule "src/io-qt-qt5compat"]
+	path = src/io-qt-qt5compat
+	url = https://github.com/qt/qt5compat.git
+	shallow = true
