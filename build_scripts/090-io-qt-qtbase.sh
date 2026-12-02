@@ -16,7 +16,8 @@
 
 echo "#############################"
 echo "# qtbase"
-cd $EDA_SRC/io-qt-qtbase || exit 1
+# -P: physical path, qtbase refuses a build dir below a symlink (macOS /var/tmp -> /private/var/tmp)
+cd -P $EDA_SRC/io-qt-qtbase || exit 1
 # license texts by SPDX id (no commercial text: used under LGPL-3.0) + the bundled
 # components' copyright lines from their qt_attribution.json
 { find LICENSES -name '*.txt' ! -name 'LicenseRef-Qt-Commercial.txt' | sort | xargs cat
