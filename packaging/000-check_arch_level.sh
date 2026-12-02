@@ -22,6 +22,7 @@
 #                          (fail) and advisory (warn only - gcc generates no code for them, and they
 #                          are maskable by a hypervisor or unnamed by kernels before 5.19).
 #                          EL-only features (CSV2/CSV3/HCX/XS, ...) aren't visible from userspace.
+#                          macOS also requires AES/SHA256: its env builds with +aes+sha2.
 
 set -u
 
@@ -138,7 +139,7 @@ x86-64-v3 | x86-64-v4)
 armv8.5-a)
 	case "$OS/$MACHINE" in
 	Linux/aarch64) check_linux_features "flagm flagm2 frint" "dit sb ssbs" ;;
-	Darwin/arm64) check_macos_features "FEAT_FlagM FEAT_FlagM2 FEAT_FRINTTS" "FEAT_DIT FEAT_SB FEAT_SSBS" ;;
+	Darwin/arm64) check_macos_features "FEAT_FlagM FEAT_FlagM2 FEAT_FRINTTS FEAT_AES FEAT_SHA256" "FEAT_DIT FEAT_SB FEAT_SSBS" ;;
 	*) fail "ARCH_LEVEL=armv8.5-a requires Linux/aarch64 or macOS/arm64, running on $OS/$MACHINE" ;;
 	esac
 	;;
@@ -146,7 +147,7 @@ armv8.7-a)
 	case "$OS/$MACHINE" in
 	# ecv/afp/wfxt are advisory: the kernel only names them from 5.19 on
 	Linux/aarch64) check_linux_features "flagm flagm2 frint bf16 i8mm" "dit sb ssbs ecv wfxt afp" ;;
-	Darwin/arm64) check_macos_features "FEAT_FlagM FEAT_FlagM2 FEAT_FRINTTS FEAT_BF16 FEAT_I8MM" "FEAT_DIT FEAT_SB FEAT_SSBS FEAT_ECV FEAT_WFxT FEAT_AFP" ;;
+	Darwin/arm64) check_macos_features "FEAT_FlagM FEAT_FlagM2 FEAT_FRINTTS FEAT_BF16 FEAT_I8MM FEAT_AES FEAT_SHA256" "FEAT_DIT FEAT_SB FEAT_SSBS FEAT_ECV FEAT_WFxT FEAT_AFP" ;;
 	*) fail "ARCH_LEVEL=armv8.7-a requires Linux/aarch64 or macOS/arm64, running on $OS/$MACHINE" ;;
 	esac
 	;;

@@ -76,9 +76,10 @@ done
 
 # guard: re-sourcing runs twice per job, don't stack flags (PATH handled above)
 if [ -z $ACTFLOW_ENV_LOADED ]; then
-    # explicit -O3/-fPIC: CFLAGS overrides each tool's own default optimization/PIC flags
-    export CFLAGS="-march=${ARCH_LEVEL} -O3 -fPIC ${CFLAGS}"
-    export CXXFLAGS="-march=${ARCH_LEVEL} -O3 -fPIC ${CXXFLAGS}"
+    # explicit -O3/-fPIC: CFLAGS overrides each tool's own default optimization/PIC flags.
+    # +aes+sha2: optional in armv8.5-a, on every Apple silicon; qtbase qsimd.cpp errors without.
+    export CFLAGS="-march=${ARCH_LEVEL}+aes+sha2 -O3 -fPIC ${CFLAGS}"
+    export CXXFLAGS="-march=${ARCH_LEVEL}+aes+sha2 -O3 -fPIC ${CXXFLAGS}"
     # headerpad: the install-time pass (packaging/relocate.sh) rewrites install names
     # and rpaths with install_name_tool, which needs the load commands to have room.
     # No -rpath here: mach-o records absolute install names that the same pass rewrites.
