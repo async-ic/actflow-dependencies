@@ -66,7 +66,8 @@ prepare:sources:
     - bash packaging/000-check_arch_level.sh
     - bash packaging/el7_install_build_system.sh
     - bash packaging/gitlab-registry-transfer.sh down actflow_dependencies_sources.tar.gz actflow_dependencies_sources.tar.gz
-    - tar --exclude-vcs -xzf actflow_dependencies_sources.tar.gz
+    # disk: drop the tarball once unpacked; llvm-project (latest) only feeds macOS 008
+    - tar --exclude-vcs --exclude=./src/org-llvm-llvm-project -xzf actflow_dependencies_sources.tar.gz && rm actflow_dependencies_sources.tar.gz
     - source packaging/el7_ci_build_environment.sh
     - bash packaging/002-build.sh
     - bash packaging/003-pack_binaries.sh
@@ -87,7 +88,8 @@ prepare:sources:
   image: $BUILD_IMAGE
   before_script:
     - bash packaging/gitlab-registry-transfer.sh down actflow_dependencies_sources.tar.gz actflow_dependencies_sources.tar.gz
-    - tar --exclude-vcs -xzf actflow_dependencies_sources.tar.gz
+    # disk (arm VM): drop the tarball once unpacked; llvm-project (latest) only feeds macOS 008
+    - tar --exclude-vcs --exclude=./src/org-llvm-llvm-project -xzf actflow_dependencies_sources.tar.gz && rm actflow_dependencies_sources.tar.gz
   script:
     - bash packaging/000-check_arch_level.sh
     - bash packaging/el9_install_build_system.sh
@@ -166,7 +168,7 @@ build:armv8.5-a:
   image: $BUILD_IMAGE
   before_script:
     - bash packaging/gitlab-registry-transfer.sh down actflow_dependencies_sources.tar.gz actflow_dependencies_sources.tar.gz
-    - tar --exclude-vcs -xzf actflow_dependencies_sources.tar.gz
+    - tar --exclude-vcs -xzf actflow_dependencies_sources.tar.gz && rm actflow_dependencies_sources.tar.gz
   script:
     - bash packaging/000-check_arch_level.sh
     - bash packaging/macos_install_build_system.sh
