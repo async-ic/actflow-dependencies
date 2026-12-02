@@ -19,8 +19,10 @@
 echo "#############################"
 echo "# libedit"
 cd "$EDA_SRC/org-debian-libedit"
-# use the shipped configure, not autoreconf - could be reevaluated now that we ship a new autoconf.
-find . \( -name "*.in" -o -name configure -o -name aclocal.m4 \) -exec touch {} +
+# use the shipped configure, not autoreconf. One mtime for the whole tree: a staggered touch
+# leaves aclocal.m4 newer than Makefile.in -> make reruns automake-1.18, which we do not ship.
+STAMP=$(date +%Y%m%d%H%M.%S)
+find . -type f -exec touch -t "$STAMP" {} +
 # --disable-examples: not shipped, saves build time/space (the library itself is unaffected)
 ./configure --prefix $ACT_HOME --disable-examples LIBS="-L$ACT_HOME/lib ${LIBS}" CPPFLAGS="-I$ACT_HOME/include -I$ACT_HOME/include/ncurses ${CPPFLAGS}" LDFLAGS="-L$ACT_HOME/lib ${LDFLAGS}"  || exit 1
 make -j$MAKE_JOBS || exit 1
