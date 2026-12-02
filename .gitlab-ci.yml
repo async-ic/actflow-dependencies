@@ -4,7 +4,7 @@
 #   x86-64-v3 : AlmaLinux 9 -> ABI 5.14
 #   x86-64-v4 : AlmaLinux 9 -> ABI 5.14
 #   armv8.5-a : Rocky 9 -> ABI 5.14    (aarch64, tart VM runners)
-#   applem1   : macOS golden gate -> deployment target 14.4 (arm64, tart VM runners)
+#   applem1   : macOS tahoe -> deployment target 14.4 (arm64, tart VM runners)
 # PKG_ARCH is the package/release name token: it equals ARCH_LEVEL on linux, and is
 # "applem1" on macOS, whose ARCH_LEVEL (armv8.5-a) would otherwise collide with aarch64.
 
@@ -162,8 +162,9 @@ build:armv8.5-a:
     MAKE_JOBS: "4"
 
 # macOS: no package manager beyond brew and no container runtime, so the build image is
-# a tart VM carrying Xcode. Built on the newest xcode image: unlike glibc on linux, the
-# build OS sets no floor, MACOSX_DEPLOYMENT_TARGET (ABI_LEVEL) does.
+# a tart VM carrying Xcode. Unlike glibc on linux, the build OS sets no floor,
+# MACOSX_DEPLOYMENT_TARGET (ABI_LEVEL) does. Tahoe, not golden gate: the macOS 27 SDK's
+# TargetConditionals.h #errors (KernelKit) under the clang 14 built in 105.
 .build_macos: &build_macos
   image: $BUILD_IMAGE
   before_script:
@@ -198,7 +199,7 @@ build:applem1:
   variables:
     ARCH_LEVEL: armv8.5-a
     PKG_ARCH: applem1
-    BUILD_IMAGE: ${TART_IMAGES}/macos-golden-gate-xcode:latest
+    BUILD_IMAGE: ${TART_IMAGES}/macos-tahoe-xcode:latest
     GIT_SUBMODULE_STRATEGY: none
     # No gcc bootstrap here
     #MAKE_JOBS: "3"
@@ -384,8 +385,8 @@ test:applem1:
       #- DISTRO_IMAGE: ${TART_IMAGES}/macos-ventura-vanilla:latest     # 13, below the deployment target (Qt 6.12)
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-sonoma-vanilla:latest      # 14.4+, the deployment target floor
       - DISTRO_IMAGE: ${TART_IMAGES}/macos-sequoia-vanilla:latest     # 15
-      - DISTRO_IMAGE: ${TART_IMAGES}/macos-tahoe-vanilla:latest       # 26
-      - DISTRO_IMAGE: ${TART_IMAGES}/macos-golden-gate-vanilla:latest # 27, the build image's release
+      - DISTRO_IMAGE: ${TART_IMAGES}/macos-tahoe-vanilla:latest       # 26, the build image's release
+      - DISTRO_IMAGE: ${TART_IMAGES}/macos-golden-gate-vanilla:latest # 27
 
 # one release job per arch, each only linking its own packages, so a delayed or failed
 # arch still leaves the others released. 

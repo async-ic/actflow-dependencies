@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Build system for the applem1 variant (armv8.5-a on a macos-golden-gate-xcode tart VM).
+# Build system for the applem1 variant (armv8.5-a on a macos-tahoe-xcode tart VM).
 
 # Xcode supplies the host clang, ld, make, patch, gzip and install_name_tool; /bin/csh
 # is part of the base system. Homebrew covers the autotools side and gcc's arithmetic
