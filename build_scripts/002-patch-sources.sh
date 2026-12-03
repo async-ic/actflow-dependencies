@@ -22,7 +22,7 @@
 # versions with the gcc16 toolchain. the sentinel skips re-applying on resume,
 # bump it when the patch set changes.
 
-if [ ! -f patched_dependencies_v6 ]
+if [ ! -f patched_dependencies_v7 ]
 then
    echo "Applying trilinos gcc16 source patches (epetraext omp.h; zoltan metis proto)"
    (cd src/sandia-trilinos-trilinos;
@@ -42,5 +42,5 @@ then
    (cd src/umn-karypislab-metis;
      patch -p0 < ../../extra/umn-karypislab-metis-gkbuild-no-march-native.patch;
    ) || exit 1
-   touch patched_dependencies_v6
+   touch patched_dependencies_v7
 fi

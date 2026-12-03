@@ -1,6 +1,6 @@
 --- libcxx/include/math.h
 +++ libcxx/include/math.h
-@@ -299,6 +299,25 @@
+@@ -299,6 +299,31 @@
  
  #include_next <math.h>
  
@@ -21,6 +21,12 @@
 +#define islessequal(x, y) __builtin_islessequal(x, y)
 +#define islessgreater(x, y) __builtin_islessgreater(x, y)
 +#define isunordered(x, y) __builtin_isunordered(x, y)
++#endif
++// macOS 27 SDK: under modules NAN/INFINITY come from the compiler's float.h via
++// __need_infinity_nan (clang 22+), which this clang's float.h ignores. SDK spellings.
++#if defined(__APPLE__) && !defined(INFINITY)
++#define INFINITY __builtin_huge_valf()
++#define NAN __builtin_nanf("0x7fc00000")
 +#endif
 +
  #ifdef __cplusplus
