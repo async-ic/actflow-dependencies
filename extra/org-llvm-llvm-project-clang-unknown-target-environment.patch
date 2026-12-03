@@ -1,0 +1,15 @@
+--- clang/lib/Lex/PPMacroExpansion.cpp
++++ clang/lib/Lex/PPMacroExpansion.cpp
+@@ -1455,6 +1455,12 @@
+                                 const IdentifierInfo *II) {
+   std::string EnvName = (llvm::Twine("---") + II->getName().lower()).str();
+   llvm::Triple Env(EnvName);
++  // upstream backport: an environment name this clang does not know parses as
++  // UnknownEnvironment, which equals a plain macOS target's. The macOS 27 SDK's
++  // TargetConditionals.h asks __is_target_environment(kernelkit) and would #error.
++  if (Env.getEnvironment() == llvm::Triple::UnknownEnvironment &&
++      Env.getEnvironmentName() != "unknown")
++    return false;
+   return TI.getTriple().getEnvironment() == Env.getEnvironment();
+ }
+ 

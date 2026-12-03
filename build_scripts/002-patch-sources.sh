@@ -15,13 +15,14 @@
 #
 
 # deps: trilinos, xyce, metis submodule sources | used by: 060-trilinos (gcc16 epetraext
-# omp.h + zoltan metis proto), 072-xyce (portable std::abs), 057-metis (drop -march=native)
+# omp.h + zoltan metis proto), 072-xyce (portable std::abs), 057-metis (drop -march=native),
+# 105-llvm-14 (libcxx darwin math macros, clang unknown target environment)
 
 # applies local source patches from extra/ needed to build the pinned submodule
 # versions with the gcc16 toolchain. the sentinel skips re-applying on resume,
 # bump it when the patch set changes.
 
-if [ ! -f patched_dependencies_v5 ]
+if [ ! -f patched_dependencies_v6 ]
 then
    echo "Applying trilinos gcc16 source patches (epetraext omp.h; zoltan metis proto)"
    (cd src/sandia-trilinos-trilinos;
@@ -32,13 +33,14 @@ then
    (cd src/sandia-xyce-xyce;
      patch -p0 < ../../extra/sandia-xyce-xyce-std-abs-explicit-template.patch;
    ) || exit 1
-   echo "Applying libcxx darwin math macro patch"
+   echo "Applying llvm-14 libcxx darwin math macro + clang target environment patches"
    (cd src/org-llvm-llvm-project-14;
-     patch -p0 < ../../extra/org-llvm-llvm-project-libcxx-darwin-math-macros.patch;
+     patch -p0 < ../../extra/org-llvm-llvm-project-libcxx-darwin-math-macros.patch &&
+     patch -p0 < ../../extra/org-llvm-llvm-project-clang-unknown-target-environment.patch;
    ) || exit 1
    echo "Applying metis -march=native removal patch"
    (cd src/umn-karypislab-metis;
      patch -p0 < ../../extra/umn-karypislab-metis-gkbuild-no-march-native.patch;
    ) || exit 1
-   touch patched_dependencies_v5
+   touch patched_dependencies_v6
 fi
